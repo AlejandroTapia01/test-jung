@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test de Personalidades de Jung</title>
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: radial-gradient(circle at top, #230046, #001f1d);
+        color: #e8e8e8;
+        margin: 0;
+        padding: 0;
+    }
+
+    header {
+        background: linear-gradient(90deg, #3d0066, #046d4d);
+        color: #ffd700;
+        text-align: center;
+        padding: 1.5rem 0;
+        font-size: 1.6rem;
+        letter-spacing: 1px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+    }
+
+    main {
+        max-width: 800px;
+        margin: 3rem auto;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        border: 1px solid rgba(255, 215, 0, 0.3);
+    }
+
+    h2 {
+        text-align: center;
+        color: #b385ff;
+        margin-bottom: 2rem;
+    }
+
+    .question {
+        margin-bottom: 1.8rem;
+        font-size: 1.1rem;
+    }
+
+    label {
+        display: block;
+        background: rgba(4, 109, 77, 0.15);
+        margin: 8px 0;
+        padding: 10px 15px;
+        border-radius: 8px;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: all 0.3s ease;
+    }
+
+    input[type="radio"] {
+        display: none;
+    }
+
+    label:hover {
+        background: rgba(179, 133, 255, 0.25);
+        border-color: #b385ff;
+    }
+
+    input[type="radio"]:checked + label {
+        background: linear-gradient(90deg, #046d4d, #3d0066);
+        color: #ffd700;
+        border-color: #ffd700;
+        font-weight: bold;
+        transform: scale(1.03);
+    }
+
+    button {
+        display: block;
+        margin: 2rem auto;
+        padding: 12px 28px;
+        font-size: 1.1rem;
+        color: #fff;
+        background: linear-gradient(90deg, #3d0066, #046d4d);
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    button:hover {
+        background: linear-gradient(90deg, #046d4d, #3d0066);
+        color: #ffd700;
+        box-shadow: 0 0 10px #ffd70088;
+    }
+
+    .result {
+        background: rgba(255, 215, 0, 0.1);
+        border: 1px solid rgba(255, 215, 0, 0.3);
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin-top: 2rem;
+        text-align: center;
+        display: none;
+    }
+
+    footer {
+        text-align: center;
+        padding: 1rem 0;
+        font-size: 0.9rem;
+        background: #111;
+        color: #ffd700;
+        border-top: 1px solid #ffd70050;
+    }
+</style>
+</head>
+<body>
+
+<header>🧠 Test de las 8 Personalidades de Carl Jung</header>
+
+<main>
+    <h2>Responde sinceramente las siguientes preguntas</h2>
+
+    <form id="jungTest">
+        <div class="question">
+            <p>1️⃣ Cuando tomas decisiones…</p>
+            <input type="radio" name="q1" value="A" id="q1a"><label for="q1a">A) Me baso en datos y lógica.</label>
+            <input type="radio" name="q1" value="B" id="q1b"><label for="q1b">B) Me guío por mis valores personales.</label>
+        </div>
+
+        <div class="question">
+            <p>2️⃣ En reuniones o grupos…</p>
+            <input type="radio" name="q2" value="A" id="q2a"><label for="q2a">A) Me recargo al hablar con otros.</label>
+            <input type="radio" name="q2" value="B" id="q2b"><label for="q2b">B) Prefiero observar o reflexionar.</label>
+        </div>
+
+        <div class="question">
+            <p>3️⃣ Cuando enfrento un problema…</p>
+            <input type="radio" name="q3" value="A" id="q3a"><label for="q3a">A) Busco hechos y soluciones prácticas.</label>
+            <input type="radio" name="q3" value="B" id="q3b"><label for="q3b">B) Busco significados o conexiones profundas.</label>
+        </div>
+
+        <div class="question">
+            <p>4️⃣ En tu día a día…</p>
+            <input type="radio" name="q4" value="A" id="q4a"><label for="q4a">A) Me gusta tener control y planificar.</label>
+            <input type="radio" name="q4" value="B" id="q4b"><label for="q4b">B) Prefiero fluir e improvisar.</label>
+        </div>
+
+        <div class="question">
+            <p>5️⃣ Al recordar algo…</p>
+            <input type="radio" name="q5" value="A" id="q5a"><label for="q5a">A) Recuerdo detalles concretos.</label>
+            <input type="radio" name="q5" value="B" id="q5b"><label for="q5b">B) Recuerdo ideas o emociones.</label>
+        </div>
+
+        <div class="question">
+            <p>6️⃣ En una conversación…</p>
+            <input type="radio" name="q6" value="A" id="q6a"><label for="q6a">A) Analizo y explico racionalmente.</label>
+            <input type="radio" name="q6" value="B" id="q6b"><label for="q6b">B) Conecto emocionalmente.</label>
+        </div>
+
+        <div class="question">
+            <p>7️⃣ Tu atención suele centrarse en…</p>
+            <input type="radio" name="q7" value="A" id="q7a"><label for="q7a">A) El mundo externo: personas y acción.</label>
+            <input type="radio" name="q7" value="B" id="q7b"><label for="q7b">B) El mundo interno: pensamientos e intuiciones.</label>
+        </div>
+
+        <div class="question">
+            <p>8️⃣ En tus proyectos personales…</p>
+            <input type="radio" name="q8" value="A" id="q8a"><label for="q8a">A) Busco logros y resultados tangibles.</label>
+            <input type="radio" name="q8" value="B" id="q8b"><label for="q8b">B) Busco significado y propósito.</label>
+        </div>
+
+        <button type="button" onclick="calcularResultado()">Ver mi resultado</button>
+    </form>
+
+    <div id="resultado" class="result"></div>
+</main>
+
+<footer>© Alejandro Tapia 2025 — Todos los derechos reservados</footer>
+
+<script>
+function calcularResultado() {
+    const respuestas = [];
+    for (let i = 1; i <= 8; i++) {
+        const seleccion = document.querySelector(`input[name="q${i}"]:checked`);
+        if (!seleccion) {
+            alert("Por favor responde todas las preguntas antes de continuar.");
+            return;
+        }
+        respuestas.push(seleccion.value);
+    }
+
+    // Clasificación básica
+    const extroversion = (respuestas[1] === 'A' ? 1 : 0) + (respuestas[6] === 'A' ? 1 : 0);
+    const introversion = 2 - extroversion;
+    const pensamiento = (respuestas[0] === 'A' ? 1 : 0) + (respuestas[5] === 'A' ? 1 : 0);
+    const emocion = 2 - pensamiento;
+    const intuicion = (respuestas[2] === 'B' ? 1 : 0) + (respuestas[4] === 'B' ? 1 : 0);
+    const sensacion = 2 - intuicion;
+
+    let tipo = '';
+    if (pensamiento > emocion && extroversion > introversion) tipo = 'Pensador Extrovertido (Te)';
+    else if (pensamiento > emocion && introversion > extroversion) tipo = 'Pensador Introvertido (Ti)';
+    else if (emocion > pensamiento && extroversion > introversion) tipo = 'Emocional Extrovertido (Fe)';
+    else if (emocion > pensamiento && introversion > extroversion) tipo = 'Emocional Introvertido (Fi)';
+    else if (sensacion > intuicion && extroversion > introversion) tipo = 'Sensorial Extrovertido (Se)';
+    else if (sensacion > intuicion && introversion > extroversion) tipo = 'Sensorial Introvertido (Si)';
+    else if (intuicion > sensacion && extroversion > introversion) tipo = 'Intuitivo Extrovertido (Ne)';
+    else tipo = 'Intuitivo Introvertido (Ni)';
+
+    const descripciones = {
+        'Pensador Extrovertido (Te)': 'Organizado, lógico y objetivo. Busca la eficiencia y el orden externo.',
+        'Pensador Introvertido (Ti)': 'Reflexivo, analítico, busca coherencia interna y comprensión profunda.',
+        'Emocional Extrovertido (Fe)': 'Empático, sociable y armonizador. Se enfoca en el bienestar de los demás.',
+        'Emocional Introvertido (Fi)': 'Idealista, sensible y leal a sus valores internos.',
+        'Sensorial Extrovertido (Se)': 'Vive el momento, disfruta experiencias intensas y tangibles.',
+        'Sensorial Introvertido (Si)': 'Nostálgico, detallista y con fuerte conexión al pasado.',
+        'Intuitivo Extrovertido (Ne)': 'Creativo, curioso, explorador de ideas y posibilidades.',
+        'Intuitivo Introvertido (Ni)': 'Visionario, introspectivo y orientado al significado profundo.'
+    };
+
+    const contenedor = document.getElementById("resultado");
+    contenedor.innerHTML = `<h3>Tu tipo de personalidad es:</h3><h2>${tipo}</h2><p>${descripciones[tipo]}</p>`;
+    contenedor.style.display = "block";
+}
+</script>
+
+</body>
+</html>
